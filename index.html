@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammadiyah Boarding School Mojokerto</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --hijau: #006633;
+            --hijau-muda: #00994C;
+            --putih: #FFFFFF;
+            --abu-lembut: #f5f5f5;
+            --teks: #333333;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: var(--teks);
+            line-height: 1.6;
+        }
+
+        /* Container Utama */
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar / Menu Menyamping */
+        aside {
+            width: 280px;
+            background: linear-gradient(180deg, var(--hijau) 0%, #004d26 100%);
+            color: var(--putih);
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+        }
+
+        .sidebar-header {
+            padding: 25px 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .sidebar-logo {
+            width: 90px;
+            height: 90px;
+            margin-bottom: 10px;
+        }
+
+        .sidebar-header h2 {
+            font-size: 16px;
+            line-height: 1.4;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 15px 0;
+        }
+
+        nav ul li a {
+            display: block;
+            color: var(--putih);
+            text-decoration: none;
+            padding: 12px 25px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            background-color: rgba(255,255,255,0.1);
+            border-left: 3px solid #FFCC00;
+            padding-left: 22px;
+        }
+
+        .sidebar-footer {
+            padding: 20px;
+            font-size: 12px;
+            color: #ccc;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 20px;
+        }
+
+        /* Konten Utama */
+        main {
+            flex: 1;
+            margin-left: 280px;
+            padding: 0;
+        }
+
+        section {
+            padding: 40px 50px;
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        section:target,
+        section#beranda {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            color: var(--hijau);
+            font-size: 32px;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--hijau-muda);
+        }
+
+        h2 {
+            color: var(--hijau);
+            font-size: 24px;
+            margin: 25px 0 15px;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0,102,51,0.85), rgba(0,77,38,0.9)), url('');
+            color: white;
+            padding: 60px 50px;
+            margin: -40px -50px 40px -50px;
+        }
+
+        .hero h1 {
+            color: white;
+            border: none;
+            font-size: 36px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 800px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .program-list, .fasilitas-list, .prestasi-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .program-item, .fasilitas-item, .prestasi-item {
+            background: var(--abu-lembut);
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 4px solid var(--hijau);
+        }
+
+        .kontak-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .kontak-item h3 {
+            color: var(--hijau);
+            margin-bottom: 8px;
+        }
+
+        a.whatsapp-btn {
+            display: inline-block;
+            background: #25D366;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: background 0.3s;
+        }
+
+        a.whatsapp-btn:hover {
+            background: #128C7E;
+        }
+
+        .galeri-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .galeri-item {
+            background: var(--abu-lembut);
+            border-radius: 6px;
+            height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            text-align: center;
+            padding: 10px;
+        }
+
+        /* Responsif untuk HP */
+        @media (max-width: 768px) {
+            aside {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+            main {
+                margin-left: 0;
+            }
+            section {
+                padding: 25px 20px;
+            }
+            .hero {
+                padding: 40px 20px;
+                margin: -25px -20px 30px -20px;
+            }
+            .program-list, .fasilitas-list, .galeri-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar / Menu Menyamping -->
+        <aside>
+            <div class="sidebar-header">
+                <img src="logo.png" alt="Logo MBS Mojokerto" class="sidebar-logo">
+                <h3>Muhammadiyah<br>Boarding School<br>Mojokerto</h3>
+                <small>Pondok Pesantren Islam Modern</small>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#beranda" class="active">🏠 Beranda</a></li>
+                    <li><a href="#profil">📜 Profil MBS</a></li>
+                    <li><a href="#visi-misi">🎯 Visi & Misi</a></li>
+                    <li><a href="#program">📚 Program Pendidikan</a></li>
+                    <li><a href="#fasilitas">🏢 Fasilitas</a></li>
+                    <li><a href="#berita">📰 Berita & Kegiatan</a></li>
+                    <li><a href="#prestasi">🏆 Prestasi</a></li>
+                    <li><a href="#galeri">🖼️ Galeri</a></li>
+                    <li><a href="#pendaftaran">📝 Pendaftaran</a></li>
+                    <li><a href="#kontak">📞 Kontak & Lokasi</a></li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                Jl. Mayjen H. Soemadi, Dusun Sidorejo,<br>
+                Desa Windurejo, Kec. Kutorejo,<br>
+                Kab. Mojokerto, Jawa Timur 61383
+            </div>
+        </aside>
+
+        <!-- Konten Utama -->
+        <main>
+            <!-- Beranda -->
+            <section id="beranda">
+                <div class="hero">
+                    <h1>Selamat Datang di MBS Mojokerto</h1>
+                    <p><strong>Pondok Pesantren Islam Modern — Muhammadiyah Boarding School Kabupaten Mojokerto</strong></p>
+                    <br>
+                    <p>Bersama seluruh civitas tenaga kerja dan pendidik dengan segenap hati,<br>
+                    <em>"Melayani, membimbing dan mendampingi para santri demi mencetak generasi masa depan bangsa serta mewujudkan sumber daya manusia yang berakhlak mulia, jujur dan tangguh."</em></p>
+                </div>
+            </section>
+
+            <!-- Profil -->
+            <section id="profil">
+                <h1>Profil MBS Mojokerto</h1>
+                <div class="card">
+                    <p><strong>Pondok Pesantren Islam Modern — Muhammadiyah Boarding School Kabupaten Mojokerto</strong> didirikan pada hari Minggu, tanggal <strong>25 Februari 2018</strong>, dan diresmikan oleh Pimpinan Wilayah Muhammadiyah Jawa Timur, Bapak Dr. H. M. Sa'ad Ibrahim.</p>
+                    <br>
+                    <p>Saat ini, MBS Mojokerto telah menampung <strong>100 siswa</strong> yang belajar dan berkembang bersama kami.</p>
+                </div>
+            </section>
+
+            <!-- Visi & Misi -->
+            <section id="visi-misi">
+                <h1>Visi & Misi</h1>
+                <div class="card">
+                    <h2>🎯 Visi</h2>
+                    <p><em>"Menjadi lembaga pendidikan Islam yang membentuk kader berakhlak mulia, berilmu, mandiri, berprestasi, dan berkemajuan."</em></p>
+                </div>
+                <div class="card">
+                    <h2>🚀 Misi</h2>
+                    <p>MBS Mojokerto berkomitmen menyelenggarakan pendidikan Islam yang terpadu:</p>
+                    <ul style="margin-left:25px; margin-top:10px;">
+                        <li>Membina akhlak dan ibadah santri</li>
+                        <li>Mengembangkan potensi akademik serta non-akademik</li>
+                        <li>Menumbuhkan kepemimpinan dan kemandirian</li>
+                        <li>Menyiapkan generasi yang mampu menghadapi perkembangan zaman</li>
+                        <li>Berlandaskan nilai-nilai Islam dan kemuhammadiyahan</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Program Pendidikan -->
+            <section id="program">
+                <h1>Program & Kegiatan Pendidikan</h1>
+                <p>Berbagai program unggulan untuk membentuk santri yang berilmu, berakhlak, dan terampil:</p>
+                <div class="program-list">
+                    <div class="program-item">📖 Pendidikan Al-Qur'an</div>
+                    <div class="program-item">🎤 Public Speaking</div>
+                    <div class="program-item">🥋 Pencak Silat</div>
+                    <div class="program-item">🎵 Vocal Group</div>
+                    <div class="program-item">☪️ Pendidikan Agama</div>
+                    <div class="program-item">📝 Pendidikan Umum</div>
+                    <div class="program-item">🛠️ Kemandirian & Kreativitas</div>
+                </div>
+            </section>
+
+            <!-- Fasilitas -->
+            <section id="fasilitas">
+                <h1>Fasilitas</h1>
+                <p>Fasilitas yang mendukung kenyamanan dan kebutuhan belajar para santri:</p>
+                <div class="fasilitas-list">
+                    <div class="fasilitas-item">🕌 Masjid</div>
+                    <div class="fasilitas-item">🏫 Gedung Pembelajaran</div>
+                    <div class="fasilitas-item">🛏️ Asrama Santri</div>
+                    <div class="fasilitas-item">📚 Perpustakaan</div>
+                    <div class="fasilitas-item">💻 Ruang Belajar</div>
+                    <div class="fasilitas-item">🏕️ Lapangan Kegiatan</div>
+                </div>
+                <p style="margin-top:15px; font-size:14px; color:#666;">* Fasilitas akan terus dilengkapi seiring perkembangan lembaga</p>
+            </section>
+
+            <!-- Berita & Kegiatan -->
+            <section id="berita">
+                <h1>Berita & Kegiatan</h1>
+                <div class="card">
+                    <p>📢 Bagian ini akan berisi informasi terbaru mengenai kegiatan, pengumuman, dan berita seputar MBS Mojokerto.</p>
+                    <br>
+                    <p><em>Segera hadir — terus pantau halaman ini untuk informasi terbaru!</em></p>
+                </div>
+            </section>
+
+            <!-- Prestasi -->
+            <section id="prestasi">
+                <h1>Prestasi</h1>
+                <div class="prestasi-list">
+                    <div class="prestasi-item">
+                        <strong>🌟 Pembentukan Karakter</strong><br>
+                        Santri yang berakhlak mulia dan mandiri
+                    </div>
+                    <div class="prestasi-item">
+                        <strong>📈 Pertumbuhan Peserta Didik</strong><br>
+                        Berkembang pesat sejak berdirinya tahun 2018
+                    </div>
+                    <div class="prestasi-item">
+                        <strong>🤝 Kepercayaan Masyarakat</strong><br>
+                        Dukungan dan kepercayaan yang terus meningkat dari masyarakat
+                    </div>
+                </div>
+                <p style="margin-top:20px; font-size:14px; color:#666;">* Prestasi akademik dan non-akademik akan diperbarui secara berkala</p>
+            </section>
+
+            <!-- Galeri -->
+            <section id="galeri">
+                <h1>Galeri</h1>
+                <p>Dokumentasi suasana, bangunan, dan kegiatan di MBS Mojokerto:</p>
+                <div class="galeri-grid">
+                    <div class="galeri-item">🕌<br>Foto Masjid MBS</div>
+                    <div class="galeri-item">🏫<br>Gedung Pembelajaran</div>
+                    <div class="galeri-item">📖<br>Kegiatan Belajar</div>
+                    <div class="galeri-item">🥋<br>Kegiatan Ekstrakurikuler</div>
+                    <div class="galeri-item">🤝<br>Kegiatan Santri</div>
+                    <div class="galeri-item">📸<br>Acara & Kegiatan Lainnya</div>
+                </div>
+                <p style="margin-top:15px; font-size:14px; color:#666;">* Silakan ganti kotak di atas dengan foto asli Anda</p>
+            </section>
+
+            <!-- Pendaftaran -->
+            <section id="pendaftaran">
+                <h1>Pendaftaran</h1>
+                <div class="card">
+                    <h2>📝 Informasi Penerimaan Santri Baru</h2>
+                    <p>Ingin bergabung bersama kami? Silakan hubungi kami melalui nomor WhatsApp atau telepon di halaman Kontak untuk informasi lengkap mengenai syarat, biaya, dan jadwal pendaftaran santri baru.</p>
+                    <br>
+                    <a href="https://wa.me/6287843818124" target="_blank" class="whatsapp-btn">💬 Hubungi via WhatsApp</a>
+                </div>
+            </section>
+
+            <!-- Kontak & Lokasi -->
+           
